@@ -1,0 +1,12 @@
+EVALUATE
+SUMMARIZECOLUMNS ( 'Date'[Year Month], "Revenue", [Total Revenue], "Prev", [Previous Month Revenue], "Growth", [Revenue Growth %], "New", [New Customers], "Returning", [Returning Customers], "Lowest", [Lowest Margin Region], "TopCat", [Top Category] )
+ORDER BY 'Date'[Year Month]
+
+EVALUATE
+SUMMARIZECOLUMNS ( dim_region[region], "Revenue", [Total Revenue], "Share", [Region Revenue Share], "Margin", [Profit Margin], "Ship", [Shipping % of Revenue] )
+
+EVALUATE
+SELECTCOLUMNS ( FILTER ( INFO.VIEW.COLUMNS (), [Table] IN { "Date", "dim_region", "dim_customer" } ), "T", [Table], "C", [Name], "Type", [DataType], "Sort", [SortByColumn] )
+
+EVALUATE
+ROW ( "Repeat", [Repeat Purchase Rate], "Cancel", [Cancellation Rate], "Return", [Return Rate], "Lost", [Lost Shipping on Returns], "CLV", [Customer Lifetime Value], "Peak", [Peak Month], "Low", [Lowest Margin Region], "Top", [Top Category] )

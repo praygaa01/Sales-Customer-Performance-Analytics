@@ -1,0 +1,245 @@
+table _Measures
+	lineageTag: 282b8fa1-4c77-4f88-be78-da2916055f31
+
+	/// Sales after discount for Completed orders.
+	measure 'Total Revenue' = CALCULATE ( SUM ( fact_sales[net_sales] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: 3f7d5969-975e-4c39-8d02-642dd11cbccd
+
+	/// Revenue less product cost and shipping cost. A contribution profit, before salaries, marketing and tax.
+	measure 'Total Profit' = CALCULATE ( SUM ( fact_sales[contribution_profit] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: 1344d785-4104-4439-ae7d-cc27d208a7f7
+
+	/// Profit as a share of revenue.
+	measure 'Profit Margin' = DIVIDE ( [Total Profit], [Total Revenue] )
+		formatString: 0.0%
+		lineageTag: cddb9886-c640-4c64-a659-afb50b5e4ad0
+
+	/// Number of Completed orders. Distinct count, because the table has one row per order line.
+	measure 'Total Orders' = CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: #,##0
+		lineageTag: 44be8965-fa89-4f9d-8567-8d7deee27352
+
+	/// Customers with at least one Completed order in the selection.
+	measure 'Total Customers' = CALCULATE ( DISTINCTCOUNT ( fact_sales[customer_id] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: #,##0
+		lineageTag: 843d7524-874e-41ba-858c-a03f82b8f097
+
+	/// Average revenue per Completed order.
+	measure 'Average Order Value' = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: "Rp" #,##0
+		lineageTag: 3ff7eefc-b4e8-4488-b2ff-3ee0e26c9c3e
+
+	/// Units in Completed orders.
+	measure 'Total Quantity Sold' = CALCULATE ( SUM ( fact_sales[quantity] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: #,##0
+		lineageTag: b5d44cf0-a936-4f0f-a699-0493b8c33427
+
+	/// Quantity x unit price, before discount.
+	measure 'Gross Sales' = CALCULATE ( SUM ( fact_sales[gross_sales] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: 6fbd48b2-fe66-4ddc-a564-610df850d7f6
+
+	/// Discount given on Completed orders.
+	measure 'Total Discount' = CALCULATE ( SUM ( fact_sales[discount_allocated] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: 9e3a1c46-49d5-4c64-ad90-127dde6117a4
+
+	/// Discount as a share of gross sales.
+	measure 'Discount Rate' = DIVIDE ( [Total Discount], [Gross Sales] )
+		formatString: 0.0%
+		lineageTag: b169bd87-4edb-4ac1-a9ce-4dc5c9cf8aa5
+
+	/// Quantity x unit cost at the time of sale.
+	measure 'Total COGS' = CALCULATE ( SUM ( fact_sales[cogs] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: 42867d93-ee31-4002-8e0c-42ed0058ba3b
+
+	/// Delivery cost paid by NexaTech on Completed orders.
+	measure 'Total Shipping Cost' = CALCULATE ( SUM ( fact_sales[shipping_allocated] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+		formatString: "Rp" #,##0
+		lineageTag: d8fdd5aa-5976-4fe0-a8ed-9e27f62d4077
+
+	/// Delivery cost burden.
+	measure 'Shipping % of Revenue' = DIVIDE ( [Total Shipping Cost], [Total Revenue] )
+		formatString: 0.0%
+		lineageTag: 83f89d1c-8bca-4060-bae8-e63de4438b66
+
+	/// Revenue of the month before. Blank for January, because the data starts there, and blank when several months are selected.
+	measure 'Previous Month Revenue' =
+			IF (
+			    HASONEVALUE ( 'Date'[Year Month] ),
+			    CALCULATE ( [Total Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+			)
+		formatString: "Rp" #,##0
+		lineageTag: 6e196357-1e36-4bed-9e58-87e9787557c3
+
+	/// Month-over-month revenue growth.
+	measure 'Revenue Growth %' =
+			VAR PreviousRevenue = [Previous Month Revenue]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( PreviousRevenue ),
+			        DIVIDE ( [Total Revenue] - PreviousRevenue, PreviousRevenue )
+			    )
+		formatString: 0.0%
+		lineageTag: 52aec2f7-8488-4ff8-a0b2-f6dc6c90beb8
+
+	/// Running revenue total since 1 January.
+	measure 'Revenue YTD' = TOTALYTD ( [Total Revenue], 'Date'[Date] )
+		formatString: "Rp" #,##0
+		lineageTag: 1c0b8285-376a-401f-b655-a02e9103d77d
+
+	/// Customers who registered in 2025 and made their first Completed purchase in the selected period.
+	measure 'New Customers' =
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR PeriodEnd = MAX ( 'Date'[Date] )
+			RETURN
+			    CALCULATE (
+			        [Total Customers],
+			        KEEPFILTERS ( dim_customer[customer_type] = "New in 2025" ),
+			        KEEPFILTERS (
+			            dim_customer[first_purchase_date] >= PeriodStart
+			                && dim_customer[first_purchase_date] <= PeriodEnd
+			        )
+			    )
+		formatString: #,##0
+		lineageTag: b30a8136-6f5f-4caa-87ea-380c52384b5a
+
+	/// Active customers who are not new in the period. Includes customers registered before 2025, whose earlier purchases are not in the data.
+	measure 'Returning Customers' = [Total Customers] - [New Customers]
+		formatString: #,##0
+		lineageTag: f9753a68-9a14-41c8-a470-14a44981f9c9
+
+	/// Customers with two or more Completed orders in the selection.
+	measure 'Repeat Customers' =
+			COUNTROWS (
+			    FILTER ( VALUES ( fact_sales[customer_id] ), [Total Orders] >= 2 )
+			)
+		formatString: #,##0
+		lineageTag: e6c6d3f0-f978-4c1e-a57a-a0bb411c9048
+
+	/// Share of customers who bought at least twice in the selection.
+	measure 'Repeat Purchase Rate' = DIVIDE ( [Repeat Customers], [Total Customers] )
+		formatString: 0.0%
+		lineageTag: 231831f0-09a4-4d38-9bae-63e33df6a736
+
+	/// Revenue per active customer.
+	measure 'Average Revenue per Customer' = DIVIDE ( [Total Revenue], [Total Customers] )
+		formatString: "Rp" #,##0
+		lineageTag: 80305f64-2360-446a-a76b-e968e6e93353
+
+	/// Purchase frequency.
+	measure 'Orders per Customer' = DIVIDE ( [Total Orders], [Total Customers] )
+		formatString: 0.00
+		lineageTag: d8d69e10-abd8-4ad9-9ada-4856af3e862b
+
+	/// An assumption, not a result. One year of data cannot show how long customers stay.
+	measure 'Assumed Customer Lifespan (Years)' = 3
+		formatString: #,##0
+		lineageTag: 87f767d7-d632-4a71-923b-535daee1bcef
+
+	/// Simplified CLV: yearly profit per active customer x assumed lifespan. No churn or discounting.
+	measure 'Customer Lifetime Value' =
+			[Average Order Value] * [Orders per Customer] * [Profit Margin]
+			    * [Assumed Customer Lifespan (Years)]
+		formatString: "Rp" #,##0
+		lineageTag: d49e35d1-05b3-42d8-8168-43539c1bff68
+
+	/// Orders of every status.
+	measure 'All Orders' = DISTINCTCOUNT ( fact_sales[order_id] )
+		formatString: #,##0
+		lineageTag: d9ffcc02-12e4-4866-adaa-36a110b97d6c
+
+	/// Orders cancelled before dispatch.
+	measure 'Cancelled Orders' = CALCULATE ( [All Orders], KEEPFILTERS ( fact_sales[order_status] = "Cancelled" ) )
+		formatString: #,##0
+		lineageTag: e6ecaaa3-4a65-4072-b59e-f9eb14a954a7
+
+	/// Orders returned and refunded in full.
+	measure 'Returned Orders' = CALCULATE ( [All Orders], KEEPFILTERS ( fact_sales[order_status] = "Returned" ) )
+		formatString: #,##0
+		lineageTag: 95a44060-428c-4229-8fa3-bd13b1562d7a
+
+	/// Cancelled orders as a share of all orders.
+	measure 'Cancellation Rate' = DIVIDE ( [Cancelled Orders], [All Orders] )
+		formatString: 0.0%
+		lineageTag: eb0fe96c-b5d9-4034-96df-86e99dd5808a
+
+	/// Returned orders as a share of delivered orders (Completed + Returned).
+	measure 'Return Rate' = DIVIDE ( [Returned Orders], [Total Orders] + [Returned Orders] )
+		formatString: 0.0%
+		lineageTag: 8983d6b0-8a88-4dfa-96b1-ab75ba06ded3
+
+	/// Delivery cost spent on orders that came back. Not included in Total Profit.
+	measure 'Lost Shipping on Returns' =
+			CALCULATE (
+			    SUM ( fact_sales[shipping_allocated] ),
+			    KEEPFILTERS ( fact_sales[order_status] = "Returned" )
+			)
+		formatString: "Rp" #,##0
+		lineageTag: ce1cba14-7540-41d8-951b-0611231517fe
+
+	/// A region's share of the revenue of all selected regions.
+	measure 'Region Revenue Share' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_region ) ) )
+		formatString: 0.0%
+		lineageTag: 8423beeb-0e5c-478a-8f66-728bb56fdf2f
+
+	/// A category's (or product's) share of the revenue of all selected products.
+	measure 'Category Revenue Share' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_product ) ) )
+		formatString: 0.0%
+		lineageTag: 4bca1969-5b76-449d-a5bf-1678ae5d8696
+
+	/// 1 = the most profitable product in the selection.
+	measure 'Product Profit Rank' =
+			IF (
+			    HASONEVALUE ( dim_product[product_id] ) && NOT ISBLANK ( [Total Profit] ),
+			    RANKX ( ALLSELECTED ( dim_product ), [Total Profit], , DESC, DENSE )
+			)
+		formatString: #,##0
+		lineageTag: 7779267e-414a-4205-b41f-5c93734367fb
+
+	/// Category with the highest revenue.
+	measure 'Top Category' =
+			CONCATENATEX (
+			    TOPN ( 1, VALUES ( dim_product[category] ), [Total Revenue], DESC ),
+			    dim_product[category], ", "
+			)
+		lineageTag: db791a98-f4b5-4876-8db1-9e7223e24f6b
+
+	/// Month with the highest revenue.
+	measure 'Peak Month' =
+			CONCATENATEX (
+			    TOPN ( 1, VALUES ( 'Date'[Year Month] ), [Total Revenue], DESC ),
+			    'Date'[Year Month], ", "
+			)
+		lineageTag: 9eddc5f8-7969-40d2-8971-d3fe828e24cd
+
+	/// Region with the lowest profit margin.
+	measure 'Lowest Margin Region' =
+			CONCATENATEX (
+			    TOPN (
+			        1,
+			        FILTER ( VALUES ( dim_region[region] ), NOT ISBLANK ( [Total Revenue] ) ),
+			        [Profit Margin], ASC
+			    ),
+			    dim_region[region], ", "
+			)
+		lineageTag: 5eec321c-c64f-4f2f-a684-6d8fdc7d77df
+
+	/// Product chosen through drill-through.
+	measure 'Selected Product' = SELECTEDVALUE ( dim_product[product_name], "All products" )
+		lineageTag: 63e5ddb6-0269-48b8-8ee4-b1dcc8d18800
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 04489b1a-1c1c-4233-a1fe-496d2eb93242
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 1 }
+

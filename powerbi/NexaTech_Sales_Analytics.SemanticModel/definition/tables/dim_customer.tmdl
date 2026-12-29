@@ -1,0 +1,189 @@
+table dim_customer
+	lineageTag: bca4f6d2-fe62-43ab-aab3-726038ed9300
+
+	column customer_id
+		dataType: string
+		lineageTag: bf3e5676-58a1-46c0-b4d0-fe31fddc5f56
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 826122ef-71b3-4e8d-9799-378ada6b3fd8
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 41de046c-902b-43f1-aaaa-b1bc42e5b941
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 7352d500-cc75-401c-836f-7b037d0ca66e
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 98eb2b77-11f8-42bb-8d55-23e1dc20cd3e
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_city
+		dataType: string
+		lineageTag: 99ea02e2-85e1-42d4-a65b-1aaaf97b2703
+		summarizeBy: none
+		sourceColumn: home_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_region
+		dataType: string
+		lineageTag: 49f26f57-3a91-4c2f-b738-6d06edfbb7ea
+		summarizeBy: none
+		sourceColumn: home_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3cd2e68c-46cb-4454-9ad5-bf6242a076bd
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: 56f65043-a153-43ed-9dbc-dd5363b01dc4
+			defaultHierarchy: LocalDateTable_c482582b-af16-4398-9684-d6398ab19741.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_type
+		dataType: string
+		lineageTag: 415956bb-79e4-4fe0-9621-8a65acf49d1f
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 03e0b338-fd3c-49c2-80d0-0d6d701ad1bf
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: b49bf3df-9e99-4b93-95ed-44f0fbf779b6
+			defaultHierarchy: LocalDateTable_f1e149ef-e175-4e6f-b59e-d4d06efa98f6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be1b9bc6-62f8-44d9-94e6-8be2bc9ca732
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: eca20252-7ba9-49c8-8b62-8577238c27f0
+			defaultHierarchy: LocalDateTable_335e8b2c-bc4c-4f4a-b11c-27b5bfa8d92a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rfm_recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: daa496a7-9946-40ee-88a7-c0549677bdfb
+		summarizeBy: sum
+		sourceColumn: rfm_recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: ee65db3d-1263-4a27-87dd-7f968809bc21
+		summarizeBy: sum
+		sourceColumn: rfm_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_monetary
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d178879-55df-4cf9-bff8-c87d5ea4197a
+		summarizeBy: sum
+		sourceColumn: rfm_monetary
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: c8d7f797-5a4a-4b65-b798-9f35cb000de9
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: b3ad2dc1-64cb-45da-8db5-94c77613f9c1
+		summarizeBy: sum
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 0737be39-62d9-45fb-a899-21577e97d9fc
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_segment
+		dataType: string
+		lineageTag: f89ac395-a20d-44bf-904b-dc9308303a8f
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Portofolio\Sales-Customer-Performance-Analytics\data\powerbi\dim_customer.csv"), [Delimiter = ",", Columns = 18, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"customer_id", type text}, {"customer_name", type text}, {"gender", type text}, {"age_group", type text}, {"customer_segment", type text}, {"home_city", type text}, {"home_region", type text}, {"registration_date", type date}, {"customer_type", type text}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"rfm_recency_days", Int64.Type}, {"rfm_frequency", Int64.Type}, {"rfm_monetary", Int64.Type}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"rfm_segment", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

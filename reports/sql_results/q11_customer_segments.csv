@@ -1,0 +1,4 @@
+customer_segment,customers,orders,revenue,average_order_value,revenue_per_customer,profit_margin
+Consumer,6539,16596,46008796500,2772282,7036060,0.1489
+Corporate,541,1873,26132519000,13952226,48304102,0.1389
+Small Business,1229,3658,24766912500,6770616,20152085,0.1467

@@ -1,0 +1,7 @@
+payment_method,orders,affected,rate
+Cash on Delivery,1994,326,0.163490
+Bank Transfer,7564,604,0.079852
+PayLater,2688,170,0.063244
+Credit Card,3398,144,0.042378
+QRIS,3573,146,0.040862
+E-Wallet,5783,234,0.040463

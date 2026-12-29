@@ -1,0 +1,14 @@
+table,column,rule,rows_affected
+customers,all,Remove exact duplicate rows,0
+products,all,Remove exact duplicate rows,0
+orders,all,Remove exact duplicate rows,75
+order_items,all,Remove exact duplicate rows,110
+customers,city,Trim spaces and apply title case,180
+customers,gender,Replace missing with 'Unknown',140
+customers,age_group,Replace missing with 'Unknown',210
+orders,order_date,Convert DD/MM/YYYY to a date,600
+orders,payment_method,Map to the standard label,450
+orders,discount_amount,Blank means no discount: set to 0,900
+orders,shipping_region,Fill with the customer's home region,120
+order_items,unit_price,Divide by 10 where price is ~10x the list price,40
+orders,shipping_cost,"Median of similar deliveries (region, subcategory, quantity)",100

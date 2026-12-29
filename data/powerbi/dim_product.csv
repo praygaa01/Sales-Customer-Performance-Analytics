@@ -1,0 +1,61 @@
+product_id,product_name,category,subcategory,unit_cost,selling_price
+PRD-001,Novexa One Lite,Smartphones & Tablets,Smartphone,1610000,1849000
+PRD-002,Novexa One,Smartphones & Tablets,Smartphone,2560000,2949000
+PRD-003,Novexa One Pro,Smartphones & Tablets,Smartphone,5190000,6049000
+PRD-004,Novexa Ultra 5G,Smartphones & Tablets,Smartphone,9850000,11699000
+PRD-005,Zentrio A3,Smartphones & Tablets,Smartphone,1290000,1449000
+PRD-006,Zentrio A7,Smartphones & Tablets,Smartphone,3340000,3799000
+PRD-007,Zentrio Fold,Smartphones & Tablets,Smartphone,14900000,17499000
+PRD-008,Novexa Tab 10,Smartphones & Tablets,Tablet,2830000,3299000
+PRD-009,Novexa Tab 12 Pro,Smartphones & Tablets,Tablet,6420000,7549000
+PRD-010,Zentrio Tab Kids,Smartphones & Tablets,Tablet,1420000,1699000
+PRD-011,Corvane Book 14,Laptops & Computers,Laptop,5980000,6799000
+PRD-012,Corvane Book 15 Plus,Laptops & Computers,Laptop,8120000,9299000
+PRD-013,Corvane Air 13,Laptops & Computers,Laptop,10900000,12599000
+PRD-014,Corvane Pro 16,Laptops & Computers,Laptop,17300000,20199000
+PRD-015,Corvane Titan Gaming 15,Laptops & Computers,Laptop,14450000,16749000
+PRD-016,Deskora Mini PC,Laptops & Computers,Desktop,4270000,4999000
+PRD-017,Deskora Office Tower,Laptops & Computers,Desktop,6650000,7699000
+PRD-018,Viewra 24 FHD Monitor,Laptops & Computers,Monitor,1270000,1549000
+PRD-019,Viewra 27 QHD Monitor,Laptops & Computers,Monitor,2480000,3049000
+PRD-020,Viewra 34 Ultrawide,Laptops & Computers,Monitor,4630000,5699000
+PRD-021,Sonique Buds,Audio,Earbuds,238000,349000
+PRD-022,Sonique Buds Pro,Audio,Earbuds,615000,899000
+PRD-023,Sonique Studio Headphones,Audio,Headphones,1010000,1449000
+PRD-024,Sonique Wired Headset,Audio,Headphones,139000,219000
+PRD-025,Sonique Go Speaker,Audio,Speaker,286000,429000
+PRD-026,Sonique Party Speaker,Audio,Speaker,1190000,1649000
+PRD-027,Sonique Bar 200,Audio,Soundbar,1060000,1399000
+PRD-028,Pulsera Band 3,Wearables,Fitness Band,312000,449000
+PRD-029,Pulsera Band Pro,Wearables,Fitness Band,560000,799000
+PRD-030,Pulsera Watch S,Wearables,Smartwatch,1160000,1599000
+PRD-031,Pulsera Watch Active,Wearables,Smartwatch,1830000,2499000
+PRD-032,Pulsera Watch Ultra,Wearables,Smartwatch,3720000,4899000
+PRD-033,Pulsera Kids Watch,Wearables,Smartwatch,468000,649000
+PRD-034,Arkadion Console X,Gaming,Console,6290000,6899000
+PRD-035,Arkadion Handheld,Gaming,Console,3760000,4199000
+PRD-036,Arkadion Wireless Controller,Gaming,Controller,487000,699000
+PRD-037,Arkadion Mechanical Keyboard,Gaming,Peripheral,520000,749000
+PRD-038,Arkadion RGB Mouse,Gaming,Peripheral,208000,319000
+PRD-039,Arkadion Gaming Headset,Gaming,Peripheral,455000,649000
+PRD-040,Arkadion Gaming Chair,Gaming,Furniture,1480000,1949000
+PRD-041,Domora Smart Bulb,Smart Home,Lighting,71000,109000
+PRD-042,Domora Smart Plug,Smart Home,Power,98000,149000
+PRD-043,Domora Security Camera,Smart Home,Security,318000,449000
+PRD-044,Domora Video Doorbell,Smart Home,Security,742000,999000
+PRD-045,Domora Air Purifier,Smart Home,Appliance,1290000,1599000
+PRD-046,Domora Robot Vacuum,Smart Home,Appliance,2890000,3499000
+PRD-047,Domora Mesh Wi-Fi Kit,Smart Home,Networking,1020000,1349000
+PRD-048,Voltiq 20W Charger,Accessories,Charging,72000,129000
+PRD-049,Voltiq 65W GaN Charger,Accessories,Charging,204000,349000
+PRD-050,Voltiq Power Bank 10K,Accessories,Charging,149000,249000
+PRD-051,Voltiq Power Bank 20K,Accessories,Charging,257000,409000
+PRD-052,Voltiq USB-C Cable,Accessories,Cable,28000,59000
+PRD-053,Voltiq USB-C Hub 7-in-1,Accessories,Adapter,226000,379000
+PRD-054,Shieldon Phone Case,Accessories,Protection,42000,99000
+PRD-055,Shieldon Screen Protector,Accessories,Protection,21000,59000
+PRD-056,Shieldon Laptop Sleeve,Accessories,Protection,98000,189000
+PRD-057,Corvane Wireless Mouse,Accessories,Peripheral,92000,159000
+PRD-058,Corvane Wireless Keyboard,Accessories,Peripheral,189000,299000
+PRD-059,Datavo Portable SSD 1TB,Accessories,Storage,912000,1199000
+PRD-060,Datavo USB Drive 128GB,Accessories,Storage,104000,169000

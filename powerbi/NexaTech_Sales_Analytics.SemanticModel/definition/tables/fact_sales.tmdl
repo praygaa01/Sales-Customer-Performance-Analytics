@@ -1,0 +1,168 @@
+table fact_sales
+	lineageTag: d8916cbe-0b36-4feb-8248-f3d66dee854a
+
+	column order_item_id
+		dataType: string
+		lineageTag: 91210eb3-e8df-4640-aeca-16fb738ffd91
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 45c5eb37-bcda-4b62-b191-ed0c2947b207
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 09889331-cc89-4450-be97-71dc57542352
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 2e4e82e1-4273-454f-9acf-17558d009967
+			defaultHierarchy: LocalDateTable_30df5ba8-fa98-4d17-8a99-99635f1bab69.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: string
+		lineageTag: dbcde301-21dd-4997-9035-5af8ad01e15a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 0592b8a9-a6c9-433d-a3d7-952bbb136da2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_region
+		dataType: string
+		lineageTag: b63a1dff-a25a-48d8-b0ee-ed6787402865
+		summarizeBy: none
+		sourceColumn: shipping_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 77ea97b4-69d8-4dd1-8cef-b0f1a3f32c2e
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: cce3e784-a4ab-4f53-b705-28069b23cf94
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: b073c23a-51fa-4b2c-9ef5-f53b0451959d
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 04683eaa-830e-4380-8463-216b8b0b7bf7
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cd8776f-c9fe-4ef6-a06d-ecae767c8854
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ccd15a7-37cf-4620-a78a-4528f424588b
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_allocated
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ac85cf6-351d-42df-b1e2-1c173a4e8eca
+		summarizeBy: sum
+		sourceColumn: discount_allocated
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_sales
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a1339dc-0a70-4908-b2ff-44e89a850aa3
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column cogs
+		dataType: int64
+		formatString: 0
+		lineageTag: 86abe6c9-a713-4e90-bc4c-9dfd5372c2d5
+		summarizeBy: sum
+		sourceColumn: cogs
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_allocated
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dad5fc2-9831-409b-b358-02e69f96b3b2
+		summarizeBy: sum
+		sourceColumn: shipping_allocated
+
+		annotation SummarizationSetBy = Automatic
+
+	column contribution_profit
+		dataType: int64
+		formatString: 0
+		lineageTag: 20380d1a-5234-4c93-b56e-b7bbcb836aa1
+		summarizeBy: sum
+		sourceColumn: contribution_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Portofolio\Sales-Customer-Performance-Analytics\data\powerbi\fact_sales.csv"), [Delimiter = ",", Columns = 17, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"order_item_id", type text}, {"order_id", type text}, {"order_date", type date}, {"customer_id", type text}, {"product_id", type text}, {"shipping_region", type text}, {"order_status", type text}, {"payment_method", type text}, {"quantity", Int64.Type}, {"unit_price", Int64.Type}, {"unit_cost", Int64.Type}, {"gross_sales", Int64.Type}, {"discount_allocated", Int64.Type}, {"net_sales", Int64.Type}, {"cogs", Int64.Type}, {"shipping_allocated", Int64.Type}, {"contribution_profit", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,91 @@
+table Date
+	lineageTag: 48c75367-0b88-4fac-8d06-74e3d1b41a1a
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: f4dca2ad-2a53-48b5-93ef-b679d666b05b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: e21d5376-8b8c-4d41-ba8c-09e295b99783
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: c00b2252-3bdb-4d13-97f4-94688cf6d82f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 8f4948bd-9d91-4d36-beee-e29044fd8511
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 9a64cee5-3201-437d-8100-93ebe48e4e29
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: 97969235-87e6-43a7-986f-9f3bd15eab18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		formatString: 0
+		lineageTag: 05d976d5-dc74-4d3f-8786-2521fa25e356
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 3ea604bf-2814-49b8-ba7b-0bd3cda6c0e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM", "en-US" ),
+				    "Year Month", FORMAT ( [Date], "yyyy-MM" ),
+				    "Weekday Number", WEEKDAY ( [Date], 2 ),
+				    "Weekday", FORMAT ( [Date], "ddd", "en-US" )
+				)
+
+	annotation PBI_Id = a603be67e5754270a6a2b50fea4336e6
+

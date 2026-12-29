@@ -1,0 +1,65 @@
+table dim_product
+	lineageTag: 169806e8-0511-4c77-b95f-9ba607c76450
+
+	column product_id
+		dataType: string
+		lineageTag: d59e423e-65c2-4502-b50a-d9af76bb8f09
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 3bec63ba-c802-4ab3-8bef-5a68d6b4d319
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 437d862a-4e27-4b50-8a4c-535ca6e94d5a
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: d71cc7cb-ab64-49f2-bd0c-de7f35ac49d0
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e789c2-7f0f-4d2f-8633-6a63295d82f2
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column selling_price
+		dataType: int64
+		formatString: 0
+		lineageTag: dc6722f8-399a-4051-a7db-9805c1cf6106
+		summarizeBy: none
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Portofolio\Sales-Customer-Performance-Analytics\data\powerbi\dim_product.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"unit_cost", Int64.Type}, {"selling_price", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

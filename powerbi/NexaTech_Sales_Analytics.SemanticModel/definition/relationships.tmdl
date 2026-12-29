@@ -1,0 +1,36 @@
+relationship 2e4e82e1-4273-454f-9acf-17558d009967
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales.order_date
+	toColumn: LocalDateTable_30df5ba8-fa98-4d17-8a99-99635f1bab69.Date
+
+relationship 56f65043-a153-43ed-9dbc-dd5363b01dc4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.registration_date
+	toColumn: LocalDateTable_c482582b-af16-4398-9684-d6398ab19741.Date
+
+relationship b49bf3df-9e99-4b93-95ed-44f0fbf779b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.first_purchase_date
+	toColumn: LocalDateTable_f1e149ef-e175-4e6f-b59e-d4d06efa98f6.Date
+
+relationship eca20252-7ba9-49c8-8b62-8577238c27f0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.last_purchase_date
+	toColumn: LocalDateTable_335e8b2c-bc4c-4f4a-b11c-27b5bfa8d92a.Date
+
+relationship AutoDetected_e2162ec7-4b79-493a-a432-f95e76a666ec
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_e4815ba4-f946-40a0-a0d1-d281e3f04438
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship fact_sales_to_Date
+	fromColumn: fact_sales.order_date
+	toColumn: Date.Date
+
+relationship fact_sales_to_dim_region
+	fromColumn: fact_sales.shipping_region
+	toColumn: dim_region.region
+

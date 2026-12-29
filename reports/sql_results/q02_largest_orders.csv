@@ -1,0 +1,11 @@
+order_id,order_date,customer_name,customer_segment,shipping_region,order_revenue
+ORD-2025-04286,2025-03-13,Kartika Wijaya,Corporate,Java,121574000
+ORD-2025-24874,2025-12-30,Maya Purnomo,Corporate,Sumatra,118994000
+ORD-2025-23067,2025-12-11,Agus Suryadi,Corporate,Java,113070000
+ORD-2025-23915,2025-12-19,Bagas Maulana,Corporate,Java,100494000
+ORD-2025-09567,2025-06-07,Rani Setiawan,Corporate,Kalimantan,99824000
+ORD-2025-13129,2025-07-31,Lukman Siregar,Corporate,Java,97394500
+ORD-2025-23063,2025-12-11,Maya Utama,Corporate,Java,91516000
+ORD-2025-15143,2025-08-29,Dian Nasution,Corporate,Sumatra,87308000
+ORD-2025-05438,2025-03-26,Eko Permana,Corporate,Sumatra,84506000
+ORD-2025-15996,2025-09-10,Bayu Pratama,Corporate,Bali & Nusa Tenggara,83848000

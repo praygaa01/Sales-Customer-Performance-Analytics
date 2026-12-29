@@ -1,0 +1,8 @@
+customer_group,discount_band,orders,revenue,profit_margin
+Business,1. No discount,3140,27205833000,0.1585
+Business,2. Up to 5 percent,1837,18303441500,0.129
+Business,3. 5 to 10 percent,554,5390157000,0.1096
+Consumer,1. No discount,10600,30020411000,0.1631
+Consumer,2. Up to 5 percent,2416,11063211000,0.1256
+Consumer,3. 5 to 10 percent,3200,4508216000,0.1207
+Consumer,4. Over 10 percent,380,416958500,0.0492

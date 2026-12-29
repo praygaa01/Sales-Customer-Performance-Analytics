@@ -1,0 +1,6 @@
+rfm_segment,customers,customer_share,revenue,revenue_share,average_orders,average_days_since_purchase
+Champions,1846,0.2222,45777449500,0.4724,5.06,24
+Loyal,1697,0.2042,21652067500,0.2234,3.03,62
+At Risk,1442,0.1735,17381689500,0.1794,2.89,192
+Inactive,2439,0.2935,9006660500,0.0929,1.04,202
+"Recent, Low Frequency",885,0.1065,3090361000,0.0319,1.06,27

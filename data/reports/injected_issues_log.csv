@@ -1,0 +1,12 @@
+table,column,issue,rows
+customers,gender,missing,140
+customers,age_group,missing,210
+customers,city,inconsistent text,180
+orders,order_date,DD/MM/YYYY format,600
+orders,payment_method,inconsistent text,450
+orders,shipping_region,missing,120
+orders,shipping_cost,missing,100
+orders,discount_amount,blank instead of 0,900
+orders,all,exact duplicate row,75
+order_items,unit_price,extra zero (10x price),40
+order_items,all,exact duplicate row,110

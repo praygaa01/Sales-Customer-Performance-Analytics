@@ -1,0 +1,22 @@
+category,profit_rank,product_name,revenue,profit,profit_margin
+Accessories,1,Voltiq Power Bank 20K,549164266,184656311,0.3362
+Accessories,2,Voltiq 65W GaN Charger,426230752,163969606,0.3847
+Accessories,3,Datavo Portable SSD 1TB,706780368,151121639,0.2138
+Audio,1,Sonique Buds Pro,965174965,271749689,0.2816
+Audio,2,Sonique Buds,943438370,259590563,0.2752
+Audio,3,Sonique Studio Headphones,842110262,229474585,0.2725
+Gaming,1,Arkadion Console X,2725662658,185738479,0.0681
+Gaming,2,Arkadion RGB Mouse,555790477,166376286,0.2994
+Gaming,3,Arkadion Wireless Controller,618429616,162595458,0.2629
+Laptops & Computers,1,Corvane Air 13,9183688372,1098610552,0.1196
+Laptops & Computers,2,Corvane Book 15 Plus,9851980806,1080879243,0.1097
+Laptops & Computers,3,Corvane Book 14,9728153072,986317646,0.1014
+Smart Home,1,Domora Security Camera,749662558,189987199,0.2534
+Smart Home,2,Domora Robot Vacuum,1070236971,148943716,0.1392
+Smart Home,3,Domora Mesh Wi-Fi Kit,603684546,124732805,0.2066
+Smartphones & Tablets,1,Novexa One Pro,3984516291,511935127,0.1285
+Smartphones & Tablets,2,Novexa Ultra 5G,3375955744,505746639,0.1498
+Smartphones & Tablets,3,Novexa One,3898231313,422728393,0.1084
+Wearables,1,Pulsera Watch S,1198628195,294336875,0.2456
+Wearables,2,Pulsera Watch Active,1039751067,253321205,0.2436
+Wearables,3,Pulsera Band 3,728634384,190912021,0.262

@@ -1,0 +1,41 @@
+table dim_region
+	lineageTag: a206a433-828b-472d-81ed-5ff0dcaf16e6
+
+	column region
+		dataType: string
+		lineageTag: 92584cfa-f13d-465d-b4cf-5f986aafbb57
+		summarizeBy: none
+		sourceColumn: region
+		sortByColumn: region_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_group
+		dataType: string
+		lineageTag: c60fbcb3-4a4c-4d54-ad16-710fe5ead948
+		summarizeBy: none
+		sourceColumn: region_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f01e04c-1a62-42da-8ae6-0d9ac7a6401f
+		summarizeBy: sum
+		sourceColumn: region_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Portofolio\Sales-Customer-Performance-Analytics\data\powerbi\dim_region.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"region", type text}, {"region_group", type text}, {"region_sort", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

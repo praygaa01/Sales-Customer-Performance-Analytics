@@ -1,0 +1,7 @@
+payment_method,orders,cancelled_orders,cancellation_rate
+Cash on Delivery,1994,326,0.1635
+Bank Transfer,7564,604,0.0799
+PayLater,2688,170,0.0632
+Credit Card,3398,144,0.0424
+QRIS,3573,146,0.0409
+E-Wallet,5783,234,0.0405

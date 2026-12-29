@@ -1,0 +1,223 @@
+// NexaTech Retail (fictional): all report measures in one script.
+// 1. Create the tables, the Date table and relationships first (see data_model.md).
+// 2. In Power BI Desktop, create an empty table named _Measures (Home > Enter data).
+// 3. Open DAX query view, paste this file, click Run, compare the results with
+//    reports/control_totals.xlsx, then click "Update model with changes".
+DEFINE
+    /// Sales after discount for Completed orders.
+    MEASURE '_Measures'[Total Revenue] =
+        CALCULATE ( SUM ( fact_sales[net_sales] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Revenue less product cost and shipping cost. A contribution profit, before salaries, marketing and tax.
+    MEASURE '_Measures'[Total Profit] =
+        CALCULATE ( SUM ( fact_sales[contribution_profit] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Profit as a share of revenue.
+    MEASURE '_Measures'[Profit Margin] =
+        DIVIDE ( [Total Profit], [Total Revenue] )
+
+    /// Number of Completed orders. Distinct count, because the table has one row per order line.
+    MEASURE '_Measures'[Total Orders] =
+        CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Customers with at least one Completed order in the selection.
+    MEASURE '_Measures'[Total Customers] =
+        CALCULATE ( DISTINCTCOUNT ( fact_sales[customer_id] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Average revenue per Completed order.
+    MEASURE '_Measures'[Average Order Value] =
+        DIVIDE ( [Total Revenue], [Total Orders] )
+
+    /// Units in Completed orders.
+    MEASURE '_Measures'[Total Quantity Sold] =
+        CALCULATE ( SUM ( fact_sales[quantity] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Quantity x unit price, before discount.
+    MEASURE '_Measures'[Gross Sales] =
+        CALCULATE ( SUM ( fact_sales[gross_sales] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Discount given on Completed orders.
+    MEASURE '_Measures'[Total Discount] =
+        CALCULATE ( SUM ( fact_sales[discount_allocated] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Discount as a share of gross sales.
+    MEASURE '_Measures'[Discount Rate] =
+        DIVIDE ( [Total Discount], [Gross Sales] )
+
+    /// Quantity x unit cost at the time of sale.
+    MEASURE '_Measures'[Total COGS] =
+        CALCULATE ( SUM ( fact_sales[cogs] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Delivery cost paid by NexaTech on Completed orders.
+    MEASURE '_Measures'[Total Shipping Cost] =
+        CALCULATE ( SUM ( fact_sales[shipping_allocated] ), KEEPFILTERS ( fact_sales[order_status] = "Completed" ) )
+
+    /// Delivery cost burden.
+    MEASURE '_Measures'[Shipping % of Revenue] =
+        DIVIDE ( [Total Shipping Cost], [Total Revenue] )
+
+    /// Revenue of the month before. Blank for January, because the data starts there, and blank when several months are selected.
+    MEASURE '_Measures'[Previous Month Revenue] =
+        IF (
+            HASONEVALUE ( 'Date'[Year Month] ),
+            CALCULATE ( [Total Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+        )
+
+    /// Month-over-month revenue growth.
+    MEASURE '_Measures'[Revenue Growth %] =
+        VAR PreviousRevenue = [Previous Month Revenue]
+        RETURN
+            IF (
+                NOT ISBLANK ( PreviousRevenue ),
+                DIVIDE ( [Total Revenue] - PreviousRevenue, PreviousRevenue )
+            )
+
+    /// Running revenue total since 1 January.
+    MEASURE '_Measures'[Revenue YTD] =
+        TOTALYTD ( [Total Revenue], 'Date'[Date] )
+
+    /// Customers who registered in 2025 and made their first Completed purchase in the selected period.
+    MEASURE '_Measures'[New Customers] =
+        VAR PeriodStart = MIN ( 'Date'[Date] )
+        VAR PeriodEnd = MAX ( 'Date'[Date] )
+        RETURN
+            CALCULATE (
+                [Total Customers],
+                KEEPFILTERS ( dim_customer[customer_type] = "New in 2025" ),
+                KEEPFILTERS (
+                    dim_customer[first_purchase_date] >= PeriodStart
+                        && dim_customer[first_purchase_date] <= PeriodEnd
+                )
+            )
+
+    /// Active customers who are not new in the period. Includes customers registered before 2025, whose earlier purchases are not in the data.
+    MEASURE '_Measures'[Returning Customers] =
+        [Total Customers] - [New Customers]
+
+    /// Customers with two or more Completed orders in the selection.
+    MEASURE '_Measures'[Repeat Customers] =
+        COUNTROWS (
+            FILTER ( VALUES ( fact_sales[customer_id] ), [Total Orders] >= 2 )
+        )
+
+    /// Share of customers who bought at least twice in the selection.
+    MEASURE '_Measures'[Repeat Purchase Rate] =
+        DIVIDE ( [Repeat Customers], [Total Customers] )
+
+    /// Revenue per active customer.
+    MEASURE '_Measures'[Average Revenue per Customer] =
+        DIVIDE ( [Total Revenue], [Total Customers] )
+
+    /// Purchase frequency.
+    MEASURE '_Measures'[Orders per Customer] =
+        DIVIDE ( [Total Orders], [Total Customers] )
+
+    /// An assumption, not a result. One year of data cannot show how long customers stay.
+    MEASURE '_Measures'[Assumed Customer Lifespan (Years)] =
+        3
+
+    /// Simplified CLV: yearly profit per active customer x assumed lifespan. No churn or discounting.
+    MEASURE '_Measures'[Customer Lifetime Value] =
+        [Average Order Value] * [Orders per Customer] * [Profit Margin]
+            * [Assumed Customer Lifespan (Years)]
+
+    /// Orders of every status.
+    MEASURE '_Measures'[All Orders] =
+        DISTINCTCOUNT ( fact_sales[order_id] )
+
+    /// Orders cancelled before dispatch.
+    MEASURE '_Measures'[Cancelled Orders] =
+        CALCULATE ( [All Orders], KEEPFILTERS ( fact_sales[order_status] = "Cancelled" ) )
+
+    /// Orders returned and refunded in full.
+    MEASURE '_Measures'[Returned Orders] =
+        CALCULATE ( [All Orders], KEEPFILTERS ( fact_sales[order_status] = "Returned" ) )
+
+    /// Cancelled orders as a share of all orders.
+    MEASURE '_Measures'[Cancellation Rate] =
+        DIVIDE ( [Cancelled Orders], [All Orders] )
+
+    /// Returned orders as a share of delivered orders (Completed + Returned).
+    MEASURE '_Measures'[Return Rate] =
+        DIVIDE ( [Returned Orders], [Total Orders] + [Returned Orders] )
+
+    /// Delivery cost spent on orders that came back. Not included in Total Profit.
+    MEASURE '_Measures'[Lost Shipping on Returns] =
+        CALCULATE (
+            SUM ( fact_sales[shipping_allocated] ),
+            KEEPFILTERS ( fact_sales[order_status] = "Returned" )
+        )
+
+    /// A region's share of the revenue of all selected regions.
+    MEASURE '_Measures'[Region Revenue Share] =
+        DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_region ) ) )
+
+    /// A category's (or product's) share of the revenue of all selected products.
+    MEASURE '_Measures'[Category Revenue Share] =
+        DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_product ) ) )
+
+    /// 1 = the most profitable product in the selection.
+    MEASURE '_Measures'[Product Profit Rank] =
+        IF (
+            HASONEVALUE ( dim_product[product_id] ) && NOT ISBLANK ( [Total Profit] ),
+            RANKX ( ALLSELECTED ( dim_product ), [Total Profit], , DESC, DENSE )
+        )
+
+    /// Product chosen through drill-through.
+    MEASURE '_Measures'[Selected Product] =
+        SELECTEDVALUE ( dim_product[product_name], "All products" )
+
+    /// Category with the highest revenue.
+    MEASURE '_Measures'[Top Category] =
+        CONCATENATEX (
+            TOPN ( 1, VALUES ( dim_product[category] ), [Total Revenue], DESC ),
+            dim_product[category], ", "
+        )
+
+    /// Month with the highest revenue.
+    MEASURE '_Measures'[Peak Month] =
+        CONCATENATEX (
+            TOPN ( 1, VALUES ( 'Date'[Year Month] ), [Total Revenue], DESC ),
+            'Date'[Year Month], ", "
+        )
+
+    /// Region with the lowest profit margin.
+    MEASURE '_Measures'[Lowest Margin Region] =
+        CONCATENATEX (
+            TOPN (
+                1,
+                FILTER ( VALUES ( dim_region[region] ), NOT ISBLANK ( [Total Revenue] ) ),
+                [Profit Margin], ASC
+            ),
+            dim_region[region], ", "
+        )
+
+// Result 1: compare with the KPI Check sheet in reports/control_totals.xlsx
+EVALUATE
+    ROW (
+        "Total Revenue", [Total Revenue],
+        "Total Profit", [Total Profit],
+        "Profit Margin", [Profit Margin],
+        "Total Orders", [Total Orders],
+        "Average Order Value", [Average Order Value],
+        "Total Customers", [Total Customers],
+        "Total Quantity Sold", [Total Quantity Sold],
+        "New Customers", [New Customers],
+        "Returning Customers", [Returning Customers],
+        "Repeat Purchase Rate", [Repeat Purchase Rate],
+        "Average Revenue per Customer", [Average Revenue per Customer],
+        "Cancellation Rate", [Cancellation Rate],
+        "Return Rate", [Return Rate]
+    )
+
+// Result 2: compare with the Monthly sheet
+EVALUATE
+    SUMMARIZECOLUMNS (
+        'Date'[Year Month],
+        "Revenue", [Total Revenue],
+        "Profit", [Total Profit],
+        "Orders", [Total Orders],
+        "Growth", [Revenue Growth %],
+        "New customers", [New Customers]
+    )
+ORDER BY 'Date'[Year Month]
